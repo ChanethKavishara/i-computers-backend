@@ -1,6 +1,5 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import studentRouter from './routers/studentRouter.js';
 import authenticateUser from './middlewares/authentication.js';
 
 import { setServers } from 'node:dns';
@@ -25,8 +24,6 @@ mongoose.connect(mongodbUri).then(
 app.use(express.json());
 
 app.use(authenticateUser);
-
-app.use('/students',studentRouter);
 
 app.use('/users',userRouter);
 
